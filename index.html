@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Game Container -->
+  <div class="game-container" id="game-container" style="background-image: url('assets/backgrounds/table-bg.jpg');">
+    <div class="game-overlay">
+
+      <!-- Header -->
+      <div class="game-header">
+        <div class="header-inner">
+          <button class="stats-btn" id="stats-btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            Stats
+          </button>
+          <div class="points-section">
+            <span class="points-label">Balance:</span>
+            <span class="points-value" id="points-display">0 P</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Game Area -->
+      <div class="game-area">
+        <div class="game-table">
+
+          <!-- Dealer Profile -->
+          <div class="dealer-profile">
+            <div class="dealer-avatar-wrapper">
+              <div class="dealer-avatar">
+                <img id="dealer-image" src="" alt="Dealer">
+              </div>
+              <div class="dealer-name-badge" id="dealer-name">Dealer</div>
+            </div>
+
+            <!-- Dialog Bubble -->
+            <div class="dialog-bubble" id="dialog-bubble">
+              <div class="dialog-tail"></div>
+              <p class="dialog-text" id="dialog-text"></p>
+            </div>
+
+            <!-- Dealer Score (shown after reveal) -->
+            <div class="dealer-score-section hidden" id="dealer-score-section">
+              Score: <span class="score-highlight" id="dealer-score-value">0</span>
+            </div>
+          </div>
+
+          <!-- Dealer Cards -->
+          <div class="cards-row" id="dealer-cards"></div>
+
+          <!-- Result Display -->
+          <div class="result-display hidden" id="result-display">
+            <div class="result-text" id="result-text"></div>
+            <div class="result-payout hidden" id="result-payout"></div>
+          </div>
+
+          <!-- VS Divider -->
+          <div class="vs-divider hidden" id="vs-divider">
+            <div class="vs-line"></div>
+            <span class="vs-text">VS</span>
+            <div class="vs-line"></div>
+          </div>
+
+          <!-- Player Section -->
+          <div id="player-section">
+            <!-- Normal mode cards -->
+            <div class="cards-row" id="player-cards-normal"></div>
+
+            <!-- Split mode hands -->
+            <div class="split-section hidden" id="split-section"></div>
+
+            <!-- Player Score (normal mode) -->
+            <div class="player-score-section hidden" id="player-score-section">
+              <span class="player-label">Player</span>
+              <span class="player-score-value" id="player-score-value">0</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Fixed Control Panel -->
+      <div class="control-panel" id="control-panel">
+        <div class="control-inner">
+
+          <!-- Betting Phase -->
+          <div class="betting-panel" id="betting-panel">
+            <!-- Bet Amount -->
+            <div class="bet-amount-row">
+              <span class="bet-label">Bet:</span>
+              <span class="bet-amount" id="bet-amount-display">0</span>
+            </div>
+
+            <!-- Chips -->
+            <div class="chips-row" id="chips-container"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-row">
+              <button class="btn btn-gray" id="btn-clear-bet">Clear</button>
+              <button class="btn btn-red" id="btn-all-in">All In</button>
+              <button class="btn btn-green btn-start" id="btn-start-game">Start Game</button>
+            </div>
+
+            <!-- Info -->
+            <div class="bet-info" id="bet-info"></div>
+          </div>
+
+          <!-- Playing Phase -->
+          <div class="playing-panel hidden" id="playing-panel">
+            <div class="playing-bet-row">
+              <span class="bet-label">Bet:</span>
+              <span class="playing-bet-amount" id="playing-bet-display">0</span>
+              <span class="split-hand-info" id="split-hand-info"></span>
+            </div>
+
+            <div class="game-actions">
+              <button class="btn btn-blue btn-action" id="btn-hit">Hit</button>
+              <button class="btn btn-red btn-action" id="btn-stand">Stand</button>
+              <button class="btn btn-purple btn-action hidden" id="btn-double">Double</button>
+              <button class="btn btn-yellow btn-action hidden" id="btn-split">Split</button>
+            </div>
+          </div>
+
+          <!-- Result Phase -->
+          <div class="result-panel hidden" id="result-panel">
+            <div class="result-wait-text">Next game starting soon...</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div class="modal-overlay hidden" id="stats-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">Game Statistics</h2>
+        <button class="modal-close" id="stats-close">&times;</button>
+      </div>
+      <div id="stats-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast">
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Scripts (dependency order, no ES modules) -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/ui-controller.js"></script>
+</body>
+</html>
